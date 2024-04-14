@@ -29,13 +29,16 @@ extern "C" {
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-
+#include "stdio.h"
 /* USER CODE END Includes */
 
 extern UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN Private defines */
-
+extern uint8_t RxBuffer[2048];
+extern uint8_t RxFlag;
+extern uint16_t RxCounter;
+extern uint8_t RxTemp[1];
 /* USER CODE END Private defines */
 
 void MX_USART2_UART_Init(void);
