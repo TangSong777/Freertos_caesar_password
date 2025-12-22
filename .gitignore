@@ -1,0 +1,61 @@
+################################################################################
+# 白名单模式：默认忽略所有文件，仅保留源码/头文件/启动文件
+################################################################################
+
+# 0) 默认忽略所有文件
+*
+
+# 1) 始终保留仓库元文件（非源码但必须保留）
+!.gitignore
+!README.md
+!LICENSE
+
+# 1.1) 保留 STM32CubeMX 工程/引脚配置文件
+!Freertos_caesar_password.ioc
+!.mxproject
+
+# 2) 保留 Core 源码/头文件与启动文件
+!Core/
+!Core/**/
+!Core/Src/*.c
+!Core/Src/*.s
+!Core/Inc/*.h
+
+# 3) 不保留 Drivers 目录（驱动文件全部忽略）
+# 默认忽略已覆盖，无需白名单
+
+# 4) 保留 MDK-ARM/Users 下的用户源码与头文件
+!MDK-ARM/Users/
+!MDK-ARM/Users/**/
+!MDK-ARM/Users/**/*.c
+!MDK-ARM/Users/**/*.h
+
+# 5) 保留启动汇编文件（源码）
+!MDK-ARM/startup_stm32f411xe.s
+
+# 6) 不保留 Middlewares 目录（中间件文件全部忽略）
+# 默认忽略已覆盖，无需白名单
+
+# 7) 忽略通用的编译产物/IDE 文件（仅保留源码）
+*.axf
+*.hex
+*.map
+*.lnp
+*.sct
+*.Bak
+*.htm
+*.lst
+*.o
+*.d
+*.crf
+*.log
+
+# 8) 忽略 IDE 文件夹与生成目录
+.vscode/
+MDK-ARM/.vscode/
+MDK-ARM/DebugConfig/
+MDK-ARM/RTE/
+MDK-ARM/Freertos_caesar_password/
+MDK-ARM/Freertos_caesar_password.*
+desktop.ini
+
